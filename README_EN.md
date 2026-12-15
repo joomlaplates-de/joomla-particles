@@ -1,4 +1,4 @@
-# WML Particles 2.0.0
+# WML Particles 2.0.1
 
 Interactive particle backgrounds for Joomla 5 and Joomla 6.
 
@@ -25,7 +25,7 @@ Under **System → Manage → Plugins → System-WML-Particles**, you can config
 
 ## Installation
 
-Install `WML-Particles-2.0.0.zip` through **System → Install → Extensions**. The package contains both the standalone module and the system plugin. The plugin is enabled automatically during package installation.
+Install `pkg_wmparticles_v2.0.1.zip` through **System → Install → Extensions**. The package contains both the standalone module and the system plugin. The plugin is enabled automatically during package installation.
 
 ## Requirements
 

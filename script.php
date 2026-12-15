@@ -7,7 +7,7 @@
 defined('_JEXEC') or die;
 
 use Joomla\CMS\Factory;
-use Joomla\CMS\Filesystem\Folder;
+use Joomla\Filesystem\Folder;
 use Joomla\Database\DatabaseInterface;
 
 class pkg_wmparticlesInstallerScript
@@ -50,7 +50,11 @@ class pkg_wmparticlesInstallerScript
             foreach ($mediaDirectories as $directory) {
                 // Never follow a symlink and never touch any parent/shared folder.
                 if (is_dir($directory) && !is_link($directory)) {
-                    Folder::delete($directory);
+                    try {
+                        Folder::delete($directory);
+                    } catch (\Throwable $e) {
+                        // Leave the folder in place rather than aborting the uninstall.
+                    }
                 }
             }
 

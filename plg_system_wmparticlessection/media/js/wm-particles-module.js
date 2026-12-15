@@ -6,16 +6,41 @@
     else fn();
   }
 
-  function initOne(root) {
+  // Upper bound for containers enhanced on one page, so that markup from
+  // untrusted content cannot start an unlimited number of animations.
+  var MAX_INSTANCES = 30;
+
+  function readConfig() {
+    var node = document.getElementById('wm-particles-plugin-config');
+    if (!node) return null;
+    try { return JSON.parse(node.textContent || 'null'); } catch (_) { return null; }
+  }
+
+  function isColor(value) {
+    return typeof value === 'string' && /^(#[0-9a-fA-F]{6}|transparent)$/.test(value);
+  }
+
+  // Prepare a container that carries the public class wml-particles.
+  // Only DOM APIs are used (classList, style.setProperty, createElement);
+  // no HTML string is ever built or parsed here.
+  function prepare(root, index, cfg) {
+    var bg = isColor(cfg.background) ? cfg.background : 'transparent';
+    root.classList.add('wm-particles-module');
+    root.style.setProperty('--wm-particles-height', '320px');
+    root.style.setProperty('--wm-particles-bg', bg);
+    root.style.setProperty('--wm-particles-z', '0');
+    root.style.setProperty('background', bg);
+    root.setAttribute('data-wm-particles', 'wml-particles-plugin-' + index);
+    var wrap = document.createElement('div');
+    wrap.className = 'wm-particles-canvas';
+    wrap.setAttribute('aria-hidden', 'true');
+    root.insertBefore(wrap, root.firstChild);
+  }
+
+  function initOne(root, cfg) {
     if (root.dataset.wmParticlesReady === '1') return;
     root.dataset.wmParticlesReady = '1';
-    var id = root.getAttribute('data-wm-particles');
-    var cfg = null;
-    // Prefer the configuration embedded by this exact module instance.
-    // Joomla.getOptions remains as a backwards-compatible fallback.
-    try { cfg = JSON.parse(root.getAttribute('data-wm-config') || 'null'); } catch (_) { cfg = null; }
-    if (!cfg && window.Joomla && Joomla.getOptions) { cfg = Joomla.getOptions('mod_wmparticles.' + id); }
-    var wrap = root.querySelector('.wm-particles-canvas');
+    var wrap = root.querySelector(':scope > .wm-particles-canvas');
     if (!cfg || !wrap) return;
     if (cfg.reduceMotion && window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       root.classList.add('wm-particles-respect-motion'); return;
@@ -192,7 +217,7 @@
       if (particles.length > maxCount) particles.splice(0, particles.length - maxCount);
     });
     root.addEventListener('pointerdown', function (ev) {
-      if (ev.target.closest && ev.target.closest('a,button,input,textarea,select,option,label,[role=\"button\"],[contenteditable=\"true\"]')) return;
+      if (ev.target.closest && ev.target.closest('a,button,input,textarea,select,option,label,[role="button"],[contenteditable="true"]')) return;
       onDown(ev);
     });
     root.addEventListener('pointermove', onMove);
@@ -210,6 +235,15 @@
   }
 
   ready(function () {
-    document.querySelectorAll('.wm-particles-module[data-wm-particles]').forEach(initOne);
+    var cfg = readConfig();
+    if (!cfg) return;
+    var index = 0;
+    document.querySelectorAll('.wml-particles').forEach(function (root) {
+      // Skip containers already handled (e.g. the standalone module with the same class).
+      if (index >= MAX_INSTANCES || root.hasAttribute('data-wm-particles')) return;
+      index++;
+      prepare(root, index, cfg);
+      initOne(root, cfg);
+    });
   });
 })();

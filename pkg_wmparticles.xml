@@ -2,11 +2,11 @@
 <extension type="package" method="upgrade">
   <name>WML Particles</name>
   <packagename>wmparticles</packagename>
-  <version>2.0.0</version>
+  <version>2.0.1</version>
   <creationDate>2026-12-15</creationDate>
   <author>WM-Loose</author>
   <license>GNU General Public License version 2 or later</license>
-  <description>WML Particles 2.0.0 für Joomla 5 und 6: eigenständiges Partikelmodul und System-Plugin für normale Joomla-Module sowie Astroid Sections und Modulpositionen mit der CSS-Klasse wml-particles. Mit Standard- und Winterdarstellung.</description>
+  <description>WML Particles 2.0.1 für Joomla 5 und 6: eigenständiges Partikelmodul und System-Plugin für normale Joomla-Module sowie Astroid Sections und Modulpositionen mit der CSS-Klasse wml-particles. Mit Standard- und Winterdarstellung.</description>
   <scriptfile>script.php</scriptfile>
   <files>
     <file type="plugin" id="wmparticlessection" group="system">plg_system_wmparticlessection.zip</file>

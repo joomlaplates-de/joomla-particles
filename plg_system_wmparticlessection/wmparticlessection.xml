@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <extension type="plugin" group="system" method="upgrade">
-  <name>System-WML-Particles</name><author>WM-Loose</author><creationDate>2026-12-15</creationDate><version>2.0.0</version>
+  <name>System-WML-Particles</name><author>WM-Loose</author><creationDate>2026-12-15</creationDate><version>2.0.1</version>
   <description>WML Particles System-Plugin für normale Joomla-Module sowie Astroid Sections und Modulpositionen. Die CSS-Klasse wml-particles wird in den jeweiligen benutzerdefinierten Klassen eingetragen. Die Partikel liegen sichtbar über Bildern und Hintergrundflächen, blockieren aber keine Links oder Bedienelemente.</description>
   <license>GNU General Public License version 2 or later</license>
   <files><filename plugin="wmparticlessection">wmparticlessection.php</filename><filename>wmparticlessection.xml</filename><filename>README.txt</filename></files>

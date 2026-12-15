@@ -1,4 +1,4 @@
-# WML Particles 2.0.0
+# WML Particles 2.0.1
 
 **Interaktive Partikel- und Winterhintergründe für Joomla 5 und Joomla 6**
 
@@ -39,7 +39,7 @@ Animierte Partikel und Verbindungslinien erzeugen einen dynamischen visuellen Ef
 
 ## Installation
 
-Installiere das vollständige Paket `WML-Particles-2.0.0.zip` über den Joomla-Erweiterungsinstaller.
+Installiere das vollständige Paket `pkg_wmparticles_v2.0.1.zip` über den Joomla-Erweiterungsinstaller.
 
 Das Paket enthält das eigenständige Modul und das System-Plugin.
 
@@ -62,7 +62,7 @@ Das Paket enthält das eigenständige Modul und das System-Plugin.
 
 ---
 
-# WML Particles 2.0.0
+# WML Particles 2.0.1
 
 **Interactive Particle and Winter Backgrounds for Joomla 5 and Joomla 6**
 
@@ -103,7 +103,7 @@ Animated particles and connecting lines create a dynamic visual effect over an i
 
 ## Installation
 
-Install the complete `WML-Particles-2.0.0.zip` package through the Joomla Extension Installer.
+Install the complete `pkg_wmparticles_v2.0.1.zip` package through the Joomla Extension Installer.
 
 The package includes the standalone module and the system plugin.
 
