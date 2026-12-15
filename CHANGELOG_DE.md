@@ -1,5 +1,12 @@
 # Changelog – WML Particles
 
+## 2.0.1 – Sicherheitsupdate
+
+- **Sicherheit:** Das System-Plugin schreibt das HTML der Seite nicht mehr per regulärem Ausdruck um. Dadurch ist eine Cross-Site-Scripting-Lücke (XSS) geschlossen, bei der Text wie `class='wml-particles'` innerhalb eines anderen Attributs dieses Attribut aufbrechen konnte. Das Plugin fügt nur noch eigene, feste CSS-/JS-Verweise und einen JSON-Konfigurationsblock ein; das JavaScript findet die Container mit der Klasse `wml-particles` selbst über das DOM.
+- Höchstens 30 Container pro Seite werden vom System-Plugin animiert.
+- Installationsskript nutzt `Joomla\Filesystem\Folder` statt der in Joomla 5 veralteten Klasse `Joomla\CMS\Filesystem\Folder` (Deinstallation unter Joomla 6).
+- Installations-ZIPs aus dem aktuellen Quellcode neu gebaut; das vollständige Paket liegt als `pkg_wmparticles_v2.0.1.zip` bei.
+
 ## 2.0.0 – Final
 
 - Eigenständiges WML Particles Modul und System-Plugin in einem Installationspaket.

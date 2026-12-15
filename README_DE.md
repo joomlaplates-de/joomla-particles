@@ -1,4 +1,4 @@
-# WML Particles 2.0.0
+# WML Particles 2.0.1
 
 Interaktive Partikel-Hintergründe für Joomla 5 und Joomla 6.
 
@@ -25,7 +25,7 @@ Unter **System → Verwalten → Plugins → System-WML-Particles** stehen unter
 
 ## Installation
 
-Die Datei `WML-Particles-2.0.0.zip` über **System → Installieren → Erweiterungen installieren** installieren. Das Paket enthält das eigenständige Modul und das System-Plugin. Das Plugin wird bei der Paketinstallation automatisch aktiviert.
+Die Datei `pkg_wmparticles_v2.0.1.zip` über **System → Installieren → Erweiterungen installieren** installieren. Das Paket enthält das eigenständige Modul und das System-Plugin. Das Plugin wird bei der Paketinstallation automatisch aktiviert.
 
 ## Voraussetzungen
 

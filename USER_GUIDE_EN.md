@@ -1,4 +1,4 @@
-# WML Particles 2.0.0 – User Guide
+# WML Particles 2.0.1 – User Guide
 
 Interactive particle and winter backgrounds for Joomla 5 and Joomla 6.
 
@@ -13,7 +13,7 @@ WML Particles ships its CSS and JavaScript files locally. No external CDN is req
 ## 2. Installation
 
 1. In the Joomla administrator area, open **System → Install → Extensions**.
-2. Select and upload `WML-Particles-2.0.0.zip`.
+2. Select and upload `pkg_wmparticles_v2.0.1.zip`.
 3. The package installs the standalone module and the system plugin.
 4. The **System-WML-Particles** plugin is enabled automatically during package installation.
 
